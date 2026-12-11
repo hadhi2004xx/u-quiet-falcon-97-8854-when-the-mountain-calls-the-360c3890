@@ -1,7 +1,12 @@
 // Capture the four entry screenshots from the real game in headless Chrome.
-// Needs playwright: PLAYWRIGHT_MODULE=/path/to/playwright/index.mjs node shots.mjs
+// Needs the playwright package installed next to this file (node_modules):
+//   npm install playwright && npx playwright install chromium
+// then: node shots.mjs
+// If playwright is absent, Node stops at the static import below with a
+// clear "Cannot find package 'playwright'" error; nothing else runs.
 // Serves game/ itself on an ephemeral port; writes screenshots/*.jpg (1280x800).
 
+import { chromium } from 'playwright';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
@@ -24,8 +29,7 @@ const server = createServer(async (req, res) => {
 await new Promise((resolve) => server.listen(0, resolve));
 const port = server.address().port;
 
-const pw = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const browser = await pw.chromium.launch();
+const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 const errors = [];
 page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()); });
