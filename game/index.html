@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls: The ASCII Roguelike</title>
+<style>
+  body { margin: 0; background: #090a0d; color: #f2ead8; font-family: ui-monospace, monospace;
+         display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px; }
+  canvas { width: min(1280px, 98vw); height: auto; outline: none; }
+  canvas:focus-visible { outline: 2px solid #ffb454; outline-offset: 3px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  button { background: #101318; color: #f2ead8; border: 1px solid rgba(255,255,255,0.25);
+           padding: 10px 16px; font: inherit; cursor: pointer; min-height: 44px; }
+  button:hover, button:focus-visible { border-color: #ffb454; color: #ffb454; }
+  p { margin: 0; color: #a89f8d; font-size: 13px; text-align: center; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="When the Mountain Calls ASCII roguelike game board"></canvas>
+<div class="controls">
+  <button data-action="guard" type="button">Guard (G)</button>
+  <button data-action="shove" type="button">Shove (V)</button>
+  <button data-action="throw" type="button">Throw stone (F)</button>
+  <button data-action="potion" type="button">Potion (Q)</button>
+  <button data-action="scroll" type="button">Storm scroll (R)</button>
+  <button data-action="food" type="button">Eat (E)</button>
+  <button data-action="wait" type="button">Wait (.)</button>
+  <button data-action="help" type="button">Help (H)</button>
+  <button data-action="new" type="button">New seed (N)</button>
+</div>
+<p>Keyboard turns: WASD / arrows / vi-keys, bump to strike, Shift+direction to dash. Click an adjacent tile to move, click yourself to guard.</p>
+<p>Credits: all ASCII art and code drawn by the maker for this entry; no external asset packs, no libraries. Seed via ?seed=ash-bell-42.</p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
